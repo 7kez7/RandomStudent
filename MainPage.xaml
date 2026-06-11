@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RandomStudent.MainPage"
+             Title="Losowanie ucznia">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="14">
+            <Label Text="System losowania osoby do odpowiedzi"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center" />
+
+            <Label Text="Nazwa klasy" />
+            <Entry x:Name="ClassNameEntry"
+                   Placeholder="np. 2A" />
+
+            <Label Text="Wybierz zapisana klase" />
+            <Picker x:Name="ClassPicker"
+                    Title="Wybierz klase"
+                    SelectedIndexChanged="OnClassSelected" />
+
+            <Button Text="Wczytaj wybrana klase"
+                    Clicked="OnLoadClassClicked" />
+
+            <Label Text="Uczniowie (jedna osoba w jednej linii)" />
+            <Editor x:Name="StudentsEditor"
+                    Placeholder="Jan Kowalski&#10;Anna Nowak&#10;Piotr Zielinski"
+                    HeightRequest="220"
+                    AutoSize="TextChanges" />
+
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="10">
+                <Button Grid.Column="0"
+                        Text="Zapisz klase"
+                        Clicked="OnSaveClassClicked" />
+                <Button Grid.Column="1"
+                        Text="Losuj osobe"
+                        Clicked="OnDrawStudentClicked" />
+            </Grid>
+
+            <Label Text="Wylosowana osoba:"
+                   FontAttributes="Bold" />
+            <Label x:Name="ResultLabel"
+                   Text="-"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="DarkGreen"
+                   HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
